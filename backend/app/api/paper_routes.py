@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, BackgroundTasks
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, Form, BackgroundTasks
 from sqlalchemy.orm import Session
 from typing import List
 from app.db.database import get_db
@@ -7,6 +7,7 @@ from app.schemas.paper_schema import PaperResponse, PaperDetailResponse
 from app.api.auth_routes import get_current_user
 from app.services.file_service import validate_pdf_file, create_user_paper_directory, save_uploaded_pdf
 from app.services.analysis_pipeline import run_openai_analysis_pipeline
+from app.services.skill_service import normalize_analysis_type
 import os
 import uuid
 
@@ -15,12 +16,15 @@ router = APIRouter(prefix="/papers", tags=["papers"])
 @router.post("/upload", response_model=PaperResponse)
 async def upload_paper(
     background_tasks: BackgroundTasks,
-    file: UploadFile = File(...), 
+    file: UploadFile = File(...),
+    analysis_type: str = Form("scientific"),
     db: Session = Depends(get_db), 
     current_user = Depends(get_current_user)
 ):
     if not validate_pdf_file(file.filename):
         raise HTTPException(status_code=400, detail="Only PDF files are allowed")
+
+    analysis_type = normalize_analysis_type(analysis_type)
     
     # Generate internal filename
     stored_filename = f"{uuid.uuid4().hex}.pdf"
@@ -31,6 +35,7 @@ async def upload_paper(
         original_filename=file.filename,
         stored_filename=stored_filename,
         file_path="TEMP_PATH", # Will update
+        analysis_type=analysis_type,
         status="uploaded"
     )
     db.add(db_paper)

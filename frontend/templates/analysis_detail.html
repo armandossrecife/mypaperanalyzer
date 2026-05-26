@@ -92,6 +92,15 @@
             </div>
             <div class="card-body">
                 <dl class="mb-0">
+                    <dt class="small text-muted text-uppercase mb-1">Tipo de Análise</dt>
+                    <dd class="mb-3">
+                        {% if paper.analysis_type == 'tool_track' %}
+                            <span class="badge bg-info">Paper de ferramenta / Tool Track</span>
+                        {% else %}
+                            <span class="badge bg-dark">Paper científico</span>
+                        {% endif %}
+                    </dd>
+
                     <dt class="small text-muted text-uppercase mb-1">Status</dt>
                     <dd class="mb-3">
                         {% if paper.status == 'completed' %}

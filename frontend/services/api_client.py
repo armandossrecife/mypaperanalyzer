@@ -29,10 +29,11 @@ def list_papers():
     response = requests.get(url, headers=get_headers())
     return response
 
-def upload_paper(file):
+def upload_paper(file, analysis_type="scientific"):
     url = f"{Config.BACKEND_API_URL}/papers/upload"
     files = {"file": (file.filename, file.stream, "application/pdf")}
-    response = requests.post(url, headers=get_headers(), files=files)
+    data = {"analysis_type": analysis_type}
+    response = requests.post(url, headers=get_headers(), files=files, data=data)
     return response
 
 def get_paper_detail(paper_id):

@@ -1,6 +1,6 @@
 # 📝 Paper Analyzer AI
 
-A premium, modern web application designed for high-precision scientific paper analysis. Leveraging the experimental **OpenAI Responses API** and the cutting-edge **gpt-5-mini** model, this tool automates the rigorous 6-step review pipeline typically performed by conference committees.
+A modern web application designed for high-precision scientific paper and tool track analysis. Leveraging the experimental **OpenAI Responses API** and the cutting-edge **gpt-5-mini** model, this tool automates the rigorous 6-step review pipeline typically performed by conference committees.
 
 ## 🚀 Key Features
 
