@@ -92,7 +92,8 @@ def upload():
             flash("Nenhum arquivo selecionado", "warning")
             return redirect(request.url)
         
-        response = api_client.upload_paper(file)
+        analysis_type = request.form.get("analysis_type", "scientific")
+        response = api_client.upload_paper(file, analysis_type)
         if response.status_code == 200:
             flash("Paper enviado com sucesso. A análise foi iniciada.", "success")
             return redirect(url_for("dashboard"))

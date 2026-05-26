@@ -10,7 +10,22 @@ load_dotenv()
 # Create database tables
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Paper Review API", version="1.0.0")
+# Lightweight compatibility helper for the prototype SQLite database.
+# create_all() does not add new columns to existing tables, so this keeps
+# older local databases compatible after adding configurable analysis types.
+def ensure_paper_analysis_type_column():
+    if not str(engine.url).startswith("sqlite"):
+        return
+    with engine.begin() as conn:
+        columns = [row[1] for row in conn.exec_driver_sql("PRAGMA table_info(papers)").fetchall()]
+        if "analysis_type" not in columns:
+            conn.exec_driver_sql(
+                "ALTER TABLE papers ADD COLUMN analysis_type VARCHAR(50) NOT NULL DEFAULT 'scientific'"
+            )
+
+ensure_paper_analysis_type_column()
+
+app = FastAPI(title="Paper Review API", version="1.1.0")
 
 # CORS middleware for frontend communication
 app.add_middleware(

@@ -8,9 +8,29 @@
         <div class="card mt-4">
             <div class="card-body p-5">
                 <h3 class="fw-bold mb-3">Enviar Novo Paper</h3>
-                <p class="text-muted mb-4">Selecione um arquivo PDF contendo seu artigo científico para análise automatizada.</p>
+                <p class="text-muted mb-4">Selecione um arquivo PDF e configure o tipo de análise que será executada.</p>
                 
                 <form method="POST" enctype="multipart/form-data" id="uploadForm">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Tipo de análise</label>
+                        <div class="list-group">
+                            <label class="list-group-item d-flex gap-3 align-items-start">
+                                <input class="form-check-input mt-1" type="radio" name="analysis_type" value="scientific" checked>
+                                <span>
+                                    <span class="fw-semibold d-block">Paper científico</span>
+                                    <small class="text-muted">Usa as skills científicas originais para comentários aos autores e ao comitê.</small>
+                                </span>
+                            </label>
+                            <label class="list-group-item d-flex gap-3 align-items-start">
+                                <input class="form-check-input mt-1" type="radio" name="analysis_type" value="tool_track">
+                                <span>
+                                    <span class="fw-semibold d-block">Paper de ferramenta / Tool Track</span>
+                                    <small class="text-muted">Usa a skill específica para avaliar ferramenta, demonstração, arquitetura, disponibilidade, licença e aderência à chamada.</small>
+                                </span>
+                            </label>
+                        </div>
+                    </div>
+
                     <div class="mb-4">
                         <label for="file" class="form-label">Arquivo PDF</label>
                         <input class="form-control form-control-lg" type="file" id="file" name="file" accept=".pdf" required>
@@ -38,7 +58,7 @@
                 <div class="card-body">
                     <h6 class="fw-bold text-primary mb-2">Processo de Análise</h6>
                     <small class="text-primary opacity-75">
-                        O sistema executará um pipeline de 6 etapas usando OpenAI GPT-4o. 
+                        O sistema executará o mesmo pipeline de análise, mas selecionará as skills conforme o tipo escolhido: paper científico ou paper de ferramenta. 
                         Isso pode levar alguns minutos dependendo do tamanho do paper.
                     </small>
                 </div>

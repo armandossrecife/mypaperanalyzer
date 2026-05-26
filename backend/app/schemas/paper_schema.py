@@ -4,6 +4,7 @@ from typing import Optional, List
 
 class PaperBase(BaseModel):
     original_filename: str
+    analysis_type: str = "scientific"
 
 class PaperResponse(PaperBase):
     id: int

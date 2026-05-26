@@ -20,6 +20,7 @@
                 <thead class="bg-light">
                     <tr>
                         <th class="px-4 py-3">Paper</th>
+                        <th class="px-4 py-3">Tipo</th>
                         <th class="px-4 py-3">Status</th>
                         <th class="px-4 py-3">Data de Upload</th>
                         <th class="px-4 py-3 text-end">Ações</th>
@@ -31,6 +32,13 @@
                         <td class="px-4 py-3 align-middle">
                             <div class="fw-semibold">{{ paper.original_filename }}</div>
                             <small class="text-muted">{{ paper.title if paper.title else 'Título pendente' }}</small>
+                        </td>
+                        <td class="px-4 py-3 align-middle">
+                            {% if paper.analysis_type == 'tool_track' %}
+                                <span class="badge bg-info-subtle text-info border border-info">Ferramenta</span>
+                            {% else %}
+                                <span class="badge bg-dark-subtle text-dark border border-secondary">Científico</span>
+                            {% endif %}
                         </td>
                         <td class="px-4 py-3 align-middle">
                             {% if paper.status == 'completed' %}
@@ -57,7 +65,7 @@
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="4" class="text-center py-5">
+                        <td colspan="5" class="text-center py-5">
                             <div class="text-muted">Nenhum paper enviado ainda.</div>
                         </td>
                     </tr>

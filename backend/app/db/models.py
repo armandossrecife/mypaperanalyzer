@@ -29,6 +29,7 @@ class Paper(Base):
     openai_file_id = Column(String(255))
     openai_vector_store_id = Column(String(255))
     title = Column(String(500))
+    analysis_type = Column(String(50), nullable=False, default="scientific") # scientific, tool_track
     status = Column(String(50), nullable=False, default="uploaded") # uploaded, processing, completed, failed
     analysis_started_at = Column(DateTime)
     analysis_finished_at = Column(DateTime)
