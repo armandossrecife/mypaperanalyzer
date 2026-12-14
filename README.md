@@ -1,85 +1,96 @@
 # 📝 Paper Analyzer AI
 
-A modern web application designed for high-precision scientific paper and tool track analysis. Leveraging the experimental **OpenAI Responses API** and the cutting-edge **gpt-5-mini** model, this tool automates the rigorous 6-step review pipeline typically performed by conference committees.
+Uma aplicação web moderna desenvolvida para a análise de artigos científicos e trabalhos de trilhas de ferramentas (*Tool Track*) com alta precisão. Utilizando a **OpenAI Responses API**, em caráter experimental, e o avançado modelo **gpt-6-luna**, a ferramenta automatiza o rigoroso fluxo de revisão em seis etapas normalmente realizado por comitês de conferências.
 
-## 🚀 Key Features
+## 🚀 Principais funcionalidades
 
-- **Sequential Analysis Pipeline**: Automated 6-step workflow:
-  1. 📄 **Technical Summary**: Deep extraction of theme, objective, methodology, and results.
-  2. 👥 **Authors Review**: Critical feedback based on specific scientific skills.
-  3. 🏛️ **Committee Review**: Confidential technical evaluation for editorial decisions.
-  4. 🖋️ **Executive Summaries**: High-level synthesis of all group reviews.
-- **Contextual Scientific Skills**: Integrates PDF content with custom-defined evaluation guidelines (Skills) via OpenAI Vector Stores.
-- **Full Observability**: Real-time logging of every API Request/Response/Error for maximum transparency.
-- **Secure Architecture**: JWT-based authentication with local-first data storage.
-- **Premium UI/UX**: Sleek interface built with Flask and Bootstrap 5.3, featuring persistence for dark/light mode and dynamic progress tracking.
+- **Pipeline sequencial de análise**: fluxo automatizado de seis etapas:
+  1. 📄 **Resumo técnico**: extração detalhada do tema, objetivo, metodologia e resultados.
+  2. 👥 **Avaliação para os autores**: comentários críticos baseados em skills científicas específicas.
+  3. 🏛️ **Avaliação para o comitê**: análise técnica confidencial para apoiar decisões editoriais.
+  4. 🖋️ **Resumos executivos**: síntese geral das avaliações produzidas.
+- **Skills científicas contextuais**: integra o conteúdo do PDF a diretrizes de avaliação personalizadas (*Skills*) por meio dos Vector Stores da OpenAI.
+- **Observabilidade completa**: registro em tempo real de cada requisição, resposta e erro da API para máxima transparência.
+- **Arquitetura segura**: autenticação baseada em JWT e armazenamento local dos dados.
+- **Interface e experiência de usuário premium**: interface elegante construída com Flask e Bootstrap 5.3, com persistência dos modos claro e escuro e acompanhamento dinâmico do progresso.
 
-## 🛠️ Technology Stack
+## 🛠️ Tecnologias utilizadas
 
-| Layer | Technologies |
+| Camada | Tecnologias |
 | :--- | :--- |
 | **Backend** | Python 3.13, FastAPI, SQLAlchemy, Uvicorn |
-| **Frontend** | Flask, Bootstrap 5.3, Javascript, FontAwesome |
-| **Database** | SQLite (Local storage) |
-| **AI Engine** | OpenAI Responses API (**gpt-5-mini**) |
-| **Process Management** | UV (Fast Python package manager) |
+| **Frontend** | Flask, Bootstrap 5.3, JavaScript, FontAwesome |
+| **Banco de dados** | SQLite (armazenamento local) |
+| **Mecanismo de IA** | OpenAI Responses API (**gpt-6-luna**) |
+| **Gerenciamento de processos** | UV (gerenciador rápido de pacotes Python) |
 
-## 📂 Project Structure
+## 📂 Estrutura do projeto
 
 ```bash
 .
-├── backend/            # FastAPI Core, Models & Analysis Logic
-│   ├── app/            # Main application directory
-│   │   ├── api/        # REST Endpoints
-│   │   ├── services/   # AI Pipeline & File Logic (Key: openai_service.py)
-│   │   └── db/         # SQLAlchemy Models & Migrations
-│   └── storage/        # Local persistent storage for PDFs and Outputs
-├── frontend/           # Flask Presentation Layer
-│   ├── static/         # CSS/JS/Image assets
-│   └── templates/      # Jinja2 Layouts & Pages
-└── README.md           # Documentation
+├── backend/            # Núcleo FastAPI, modelos e lógica de análise
+│   ├── app/            # Diretório principal da aplicação
+│   │   ├── api/        # Endpoints REST
+│   │   ├── services/   # Pipeline de IA e lógica de arquivos (principal: openai_service.py)
+│   │   └── db/         # Modelos e migrações SQLAlchemy
+│   └── storage/        # Armazenamento local persistente de PDFs e resultados
+├── frontend/           # Camada de apresentação Flask
+│   ├── static/         # Arquivos CSS, JavaScript e imagens
+│   └── templates/      # Layouts e páginas Jinja2
+└── README.md           # Documentação
 ```
 
-
-## ⚙️ Installation & Setup
+## ⚙️ Instalação e configuração
 
 Usuários autenticados podem alterar a senha pelo menu **Alterar senha**, informando a senha atual. Novas senhas devem ter pelo menos 8 caracteres e até 72 bytes UTF-8. Após a troca, é necessário entrar novamente neste navegador. Tokens já emitidos em outras sessões permanecem válidos até expirarem.
 
-### Prerequisites
-- Bash, Python 3, `curl`, `lsof` and [uv](https://github.com/astral-sh/uv)
-- OpenAI API Key
+### Pré-requisitos
 
-### 1. Configuration
-Create a root `.env` or configure the environment variables. Use the examples in `backend/.env.example` and `frontend/.env.example` as references; set `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_SUMMARY_MODEL`, `JWT_SECRET_KEY` and `FLASK_SECRET_KEY` appropriately. Never commit credentials.
+- Bash, Python 3, `curl`, `lsof` e [uv](https://github.com/astral-sh/uv).
+- Chave da API da OpenAI.
 
-### 2. Start both services
+### 1. Configuração
+
+Crie um arquivo `.env` na raiz do projeto ou configure as variáveis de ambiente. Utilize os exemplos em `backend/.env.example` e `frontend/.env.example` como referência; configure adequadamente `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_SUMMARY_MODEL`, `JWT_SECRET_KEY` e `FLASK_SECRET_KEY`. Nunca inclua credenciais em commits.
+
+### 2. Iniciar os dois serviços
+
 ```bash
 ./iniciar.sh
 ```
-The script checks ports 8000 and 5001, synchronizes each environment with its lockfile, checks configuration and SQLite integrity, and starts the backend before the frontend. The first synchronization can require network access. Existing databases are preserved; the backend initializes missing tables and applies its existing schema compatibility adjustment. The script currently supports file-based SQLite databases only. It does not test OpenAI credentials or model access remotely.
 
-Open `http://127.0.0.1:5001` and press **Ctrl+C** in the terminal to stop both services. For manual startup, run the following in separate terminals:
+O script verifica as portas 8000 e 5001, sincroniza cada ambiente com seu arquivo de bloqueio de dependências, verifica a configuração e a integridade do SQLite e inicia o backend antes do frontend. A primeira sincronização pode exigir acesso à rede.
+
+Os bancos de dados existentes são preservados; o backend inicializa tabelas ausentes e aplica o ajuste de compatibilidade de esquema já existente. Atualmente, o script oferece suporte apenas a bancos SQLite baseados em arquivos. Ele não testa remotamente as credenciais da OpenAI nem o acesso aos modelos.
+
+Acesse `http://127.0.0.1:5001` e pressione **Ctrl+C** no terminal para encerrar os dois serviços. Para iniciar manualmente, execute os comandos a seguir em terminais separados.
 
 ### Backend
+
 ```bash
 cd backend
 uv sync
 uv run python main.py
 ```
-*API will be available at `http://localhost:8000/docs`*
+
+*A API estará disponível em `http://localhost:8000/docs`.*
 
 ### Frontend
+
 ```bash
 cd frontend
 uv sync
 uv run python app.py
 ```
-*Dashboard will be available at `http://localhost:5001`*
 
-## 🛡️ Reliability & Innovation
-- **Recursive Conversational Logic**: Implements a unique recursive scanner to handle dynamic OpenAI `conv_` IDs.
-- **Atomic Operations**: Ensures database state is consistent even if API steps fail.
-- **Safe Dates**: Automatic handling of user-local timezones for accurate upload records.
+*O painel estará disponível em `http://localhost:5001`.*
 
-## ⚖️ License
-Internal Use / Research Project.
+## 🛡️ Confiabilidade e inovação
+
+- **Lógica conversacional recursiva**: implementa um mecanismo recursivo de busca para lidar com identificadores dinâmicos `conv_` da OpenAI.
+- **Operações atômicas**: garante a consistência do estado do banco de dados mesmo quando etapas da API falham.
+- **Datas seguras**: tratamento automático de fusos horários locais do usuário para registros precisos de upload.
+
+## ⚖️ Licença
+
+Uso interno / Projeto de pesquisa.
