@@ -2,6 +2,8 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from config import Config
 from services import api_client
 import io
+import secrets
+import requests
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -64,6 +66,40 @@ def register():
 def logout():
     session.clear()
     return redirect(url_for("login"))
+
+@app.route('/change-password', methods=['GET', 'POST'])
+def change_password():
+    if not is_logged_in():
+        return redirect(url_for('login'))
+    if request.method == 'POST':
+        token = session.get('password_csrf', '')
+        submitted = request.form.get('csrf_token', '')
+        if not token or not secrets.compare_digest(token.encode('utf-8'), submitted.encode('utf-8')):
+            flash('Formulário inválido ou expirado. Tente novamente.', 'danger')
+            return redirect(url_for('change_password'))
+        current = request.form.get('current_password', '')
+        new = request.form.get('new_password', '')
+        confirm = request.form.get('confirm_password', '')
+        if not current or len(new) < 8 or len(new.encode('utf-8')) > 72:
+            flash('Informe a senha atual e uma nova senha com pelo menos 8 caracteres e até 72 bytes UTF-8.', 'warning')
+        elif new != confirm:
+            flash('As senhas não coincidem.', 'warning')
+        else:
+            try:
+                response = api_client.change_password(current, new)
+                if response.status_code == 200:
+                    session.clear()
+                    flash('Senha alterada com sucesso. Faça login novamente.', 'success')
+                    return redirect(url_for('login'))
+                if response.status_code == 401:
+                    session.clear()
+                    flash('Sessão expirada. Faça login novamente.', 'warning')
+                    return redirect(url_for('login'))
+                flash('Senha atual incorreta.' if response.status_code == 400 else 'Não foi possível alterar a senha.', 'danger')
+            except requests.RequestException:
+                flash('Não foi possível comunicar com o servidor.', 'danger')
+    session['password_csrf'] = secrets.token_urlsafe(32)
+    return render_template('change_password.html')
 
 @app.route("/dashboard")
 def dashboard():
