@@ -46,17 +46,21 @@ A modern web application designed for high-precision scientific paper and tool t
 Usuários autenticados podem alterar a senha pelo menu **Alterar senha**, informando a senha atual. Novas senhas devem ter pelo menos 8 caracteres e até 72 bytes UTF-8. Após a troca, é necessário entrar novamente neste navegador. Tokens já emitidos em outras sessões permanecem válidos até expirarem.
 
 ### Prerequisites
-- [uv](https://github.com/astral-sh/uv) (Recommended) or `pip`
+- Bash, Python 3, `curl`, `lsof` and [uv](https://github.com/astral-sh/uv)
 - OpenAI API Key
 
-### 1. Root Configuration
-Copy the environment template and configure your keys:
-```bash
-cp .env.example .env
-# Edit .env with your OPENAI_API_KEY and set OPENAI_MODEL=gpt-5-mini
-```
+### 1. Configuration
+Create a root `.env` or configure the environment variables. Use the examples in `backend/.env.example` and `frontend/.env.example` as references; set `OPENAI_API_KEY`, `OPENAI_MODEL`, `OPENAI_SUMMARY_MODEL`, `JWT_SECRET_KEY` and `FLASK_SECRET_KEY` appropriately. Never commit credentials.
 
-### 2. Backend Setup
+### 2. Start both services
+```bash
+./iniciar.sh
+```
+The script checks ports 8000 and 5001, synchronizes each environment with its lockfile, checks configuration and SQLite integrity, and starts the backend before the frontend. The first synchronization can require network access. Existing databases are preserved; the backend initializes missing tables and applies its existing schema compatibility adjustment. The script currently supports file-based SQLite databases only. It does not test OpenAI credentials or model access remotely.
+
+Open `http://127.0.0.1:5001` and press **Ctrl+C** in the terminal to stop both services. For manual startup, run the following in separate terminals:
+
+### Backend
 ```bash
 cd backend
 uv sync
@@ -64,13 +68,13 @@ uv run python main.py
 ```
 *API will be available at `http://localhost:8000/docs`*
 
-### 3. Frontend Setup
+### Frontend
 ```bash
 cd frontend
 uv sync
 uv run python app.py
 ```
-*Dashboard will be available at `http://localhost:5000`*
+*Dashboard will be available at `http://localhost:5001`*
 
 ## 🛡️ Reliability & Innovation
 - **Recursive Conversational Logic**: Implements a unique recursive scanner to handle dynamic OpenAI `conv_` IDs.
