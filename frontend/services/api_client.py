@@ -24,6 +24,12 @@ def get_me():
     response = requests.get(url, headers=get_headers())
     return response
 
+def change_password(current_password, new_password):
+    url = f"{Config.BACKEND_API_URL}/auth/change-password"
+    return requests.post(url, headers=get_headers(), json={
+        'current_password': current_password, 'new_password': new_password
+    }, timeout=15)
+
 def list_papers():
     url = f"{Config.BACKEND_API_URL}/papers"
     response = requests.get(url, headers=get_headers())

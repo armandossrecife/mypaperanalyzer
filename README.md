@@ -43,6 +43,8 @@ A modern web application designed for high-precision scientific paper and tool t
 
 ## ⚙️ Installation & Setup
 
+Usuários autenticados podem alterar a senha pelo menu **Alterar senha**, informando a senha atual. Novas senhas devem ter pelo menos 8 caracteres e até 72 bytes UTF-8. Após a troca, é necessário entrar novamente neste navegador. Tokens já emitidos em outras sessões permanecem válidos até expirarem.
+
 ### Prerequisites
 - [uv](https://github.com/astral-sh/uv) (Recommended) or `pip`
 - OpenAI API Key

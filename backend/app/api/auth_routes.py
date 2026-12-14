@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
 from app.db.database import get_db
-from app.schemas.auth_schema import UserCreate, UserResponse, Token
+from app.schemas.auth_schema import UserCreate, UserResponse, Token, PasswordChange
 from app.services import user_service, auth_service
 from app.core.jwt import decode_access_token
 
@@ -52,3 +52,9 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
 @router.get("/me", response_model=UserResponse)
 def read_users_me(current_user = Depends(get_current_user)):
     return current_user
+
+@router.post('/change-password')
+def change_password(data: PasswordChange, db: Session = Depends(get_db), current_user = Depends(get_current_user)):
+    if not user_service.change_password(db, current_user, data.current_password, data.new_password):
+        raise HTTPException(status_code=400, detail='Senha atual incorreta')
+    return {'message': 'Senha alterada com sucesso'}
